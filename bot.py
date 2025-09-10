@@ -14,7 +14,7 @@ from telegram.ext import (
     CommandHandler
 )
 from telegram.error import Forbidden
-
+from keep_alive import keep_alive
 # ===================== CONFIGURATION =====================
 # Get token from environment variable
 BOT_TOKEN = os.environ.get("BOT_TOKEN")  # ✅ GOOD!  # Get from @BotFather
@@ -255,7 +255,7 @@ def main():
     """Start the bot"""
     # Initialize database
     setup_database()
-    
+    keep_alive()   
     # Create application
     application = Application.builder().token(BOT_TOKEN).build()
     
